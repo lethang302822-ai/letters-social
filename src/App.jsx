@@ -12,8 +12,12 @@ function PostItem({ post, onLike }) {
       <p className="post-content">{post.content}</p>
       <div className="post-footer">
         <span className="like-count">{post.likes} lượt thích</span>
-        <button className="btn-like" onClick={() => onLike(post.id)}>
-          Thích
+        <button
+          className="btn-like"
+          onClick={() => onLike(post.id)}
+          disabled={post.liked}
+        >
+          {post.liked ? 'Đã thích' : 'Thích'}
         </button>
       </div>
     </div>
@@ -30,6 +34,7 @@ function App() {
       time: '08:30',
       content: 'Hôm nay bắt đầu học React!',
       likes: 4,
+      liked: false,
     },
     {
       id: 2,
@@ -37,6 +42,7 @@ function App() {
       time: '09:15',
       content: 'Mình vừa tạo Component đầu tiên.',
       likes: 7,
+      liked: false,
     },
     {
       id: 3,
@@ -44,6 +50,7 @@ function App() {
       time: '10:00',
       content: 'Props giúp tái sử dụng giao diện.',
       likes: 2,
+      liked: false,
     },
     {
       id: 4,
@@ -51,6 +58,7 @@ function App() {
       time: '11:20',
       content: 'State thay đổi, giao diện cập nhật.',
       likes: 9,
+      liked: false,
     },
     {
       id: 5,
@@ -58,14 +66,17 @@ function App() {
       time: '13:45',
       content: 'Cùng xây dựng Letters Social Mini!',
       likes: 3,
+      liked: false,
     },
   ]);
 
   // Hàm xử lý tăng lượt thích khi bấm nút "Thích"
   const handleLike = (id) => {
-    setPosts(
-      posts.map((post) =>
-        post.id === id ? { ...post, likes: post.likes + 1 } : post
+    setPosts((currentPosts) =>
+      currentPosts.map((post) =>
+        post.id === id && !post.liked
+          ? { ...post, likes: post.likes + 1, liked: true }
+          : post
       )
     );
   };
